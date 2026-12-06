@@ -733,6 +733,20 @@ function __start(D){
     th.before(rl); th.after(out);
     var d = r.data.data; d.cloud = 1; __start(d);
   }
+  var K = new URLSearchParams(location.search).get("k") || localStorage.getItem("w27k");
+  if (K && /^[A-Za-z0-9_-]{20,}$/.test(K)) {
+    try {
+      var res = await fetch(CFG.url + "/storage/v1/object/public/lab/" + K + ".json", {cache: "no-store"});
+      if (res.ok) {
+        localStorage.setItem("w27k", K);
+        var th2 = document.getElementById("theme");
+        var rl2 = document.createElement("button"); rl2.textContent = "🔄 Tải lại"; rl2.title = "Lấy bản đồng bộ mới nhất";
+        rl2.onclick = function(){ location.reload(); }; th2.before(rl2);
+        var d2 = await res.json(); d2.cloud = 1; __start(d2); return;
+      }
+      localStorage.removeItem("w27k");
+    } catch (e) {}
+  }
   var s = await sb.auth.getSession();
   if (s.data && s.data.session) { load(); return; }
   box.hidden = false;
