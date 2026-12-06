@@ -563,6 +563,45 @@ function __start(D){
   var ACCESS = {auto_ok:["🤖 Tool đọc tự động","hi"], browser_ok:["🧭 Agent lướt Chrome của TJ","bl"], manual_only:["✋ Chỉ TJ thủ công","md"]};
   var SSTAT = {proposed:"Đề xuất — TJ chưa kiểm", tj_ok:"TJ thấy ổn", active:"Đang dùng", rejected:"TJ bỏ"};
   var SKIND = {job_board:"Trang việc làm", freelance_market:"Sàn freelance", community:"Cộng đồng", social_group:"Nhóm mạng xã hội", directory:"Danh bạ doanh nghiệp", other:"Khác"};
+  var PST = {PLANNED: ["Dự kiến", "lo"], IN_PROGRESS: ["Đang làm", "md"], IMPLEMENTED: ["Đã viết", "md"], TESTED: ["Đã test", "md"],
+             VERIFIED: ["Đã kiểm thật", "hi"], OPERATIONAL: ["Đang chạy", "hi"], BLOCKED: ["Bị chặn", "lo"]};
+  var PMODE = {auto: "🤖 AI tự làm", approval: "✅ TJ duyệt", human: "✋ Chỉ TJ", unsupported: "⛔ Không làm"};
+  function viewPipeline(main){
+    var P = D.pipeline;
+    main.appendChild(el("h1", "", "🧭 Pipeline kinh doanh & năng lực AI"));
+    if (!P) { main.appendChild(el("p", "ex", "Chưa có docs/phase2/pipeline.json.")); return; }
+    var lr = el("div", "learn");
+    lr.appendChild(document.createTextNode("12 bước từ tìm cơ hội đến thu tiền. Mỗi năng lực ghi rõ trạng thái thật và bằng chứng: chỉ 'Đã kiểm thật' và 'Đang chạy' là đã chứng minh. " +
+      "🤖 AI tự làm · ✅ TJ duyệt từng lần · ✋ chỉ TJ · ⛔ không làm (luật hoặc kỹ thuật)."));
+    main.appendChild(lr);
+    var cnt = {};
+    P.stages.forEach(function(s){ (s.capabilities || []).forEach(function(c){ cnt[c.status] = (cnt[c.status] || 0) + 1; }); });
+    var sum = el("div", "meta");
+    Object.keys(PST).forEach(function(k){ if (cnt[k]) sum.appendChild(el("span", "chip " + PST[k][1], PST[k][0] + ": " + cnt[k])); });
+    main.appendChild(sum);
+    var g = el("div", "cards");
+    P.stages.forEach(function(s){
+      var c = el("div", "card"), st = PST[s.status] || [s.status, ""];
+      c.appendChild(el("div", "title", s.n + ". " + s.name));
+      var m = el("div", "meta"); m.appendChild(el("span", "chip " + st[1], st[0])); c.appendChild(m);
+      c.appendChild(el("div", "note", s.objective));
+      if (s.gap) c.appendChild(el("div", "note", "⚠ " + s.gap));
+      if (s.process) c.appendChild(el("div", "note", "Quy trình: " + s.process));
+      if (s.approval) c.appendChild(el("div", "note", "TJ duyệt: " + s.approval));
+      (s.capabilities || []).forEach(function(k){
+        var b = el("div", "note"), ks = PST[k.status] || [k.status, ""];
+        b.appendChild(el("span", "chip " + ks[1], ks[0])); b.appendChild(document.createTextNode(" " + (PMODE[k.mode] || k.mode) + " · " + k.name));
+        if (k.evidence) b.appendChild(el("div", "id", "Bằng chứng: " + k.evidence));
+        if (k.limits) b.appendChild(el("div", "id", "Giới hạn: " + k.limits));
+        if (k.next) b.appendChild(el("div", "id", "Tiếp: " + k.next));
+        if (k.human) b.appendChild(el("div", "id", "Cần TJ: " + k.human));
+        c.appendChild(b);
+      });
+      g.appendChild(c);
+    });
+    main.appendChild(g);
+  }
+
   function viewSources(main){
     main.appendChild(el("h1", "", "🔗 Nguồn tìm việc & khách"));
     var lr = el("div", "learn");
@@ -686,7 +725,7 @@ function __start(D){
   function navBar(cur){
     var nav = document.getElementById("nav"); nav.textContent = "";
     [["#home", "🏠 Tổng quan"]].concat(lanes.map(function(l){ return ["#lane/" + l.id, l.name.split("·")[0].trim() + " · " + (l.name.split("·")[1] || "").trim().split(":")[0]]; }))
-      .concat([["#inbox", "💬 Hội thoại"], ["#journey", "📅 Hành trình"], ["#targets", "🎛 Mục tiêu"], ["#sources", "🔗 Nguồn"]]).forEach(function(n){
+      .concat([["#inbox", "💬 Hội thoại"], ["#journey", "📅 Hành trình"], ["#targets", "🎛 Mục tiêu"], ["#sources", "🔗 Nguồn"], ["#pipeline", "🧭 Pipeline & AI"]]).forEach(function(n){
         var b = el("button", cur === n[0] ? "on" : "", n[1]); b.onclick = function(){ location.hash = n[0]; }; nav.appendChild(b);
       });
   }
@@ -698,6 +737,7 @@ function __start(D){
     else if (h === "#targets") viewTargets(main);
     else if (h === "#inbox") viewInbox(main);
     else if (h === "#sources") viewSources(main);
+    else if (h === "#pipeline") viewPipeline(main);
     else viewHome(main);
   }
   window.addEventListener("hashchange", function(){ route(); window.scrollTo(0, 0); });
