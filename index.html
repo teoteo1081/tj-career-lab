@@ -725,9 +725,12 @@ function __start(D){
     if (!r.data) { box.hidden = false; say("Tài khoản này không có quyền xem dữ liệu, hoặc chưa đồng bộ lần nào."); return; }
     if (/access_token|error_description/.test(location.hash)) history.replaceState(null, "", location.pathname + "#home");
     box.hidden = true;
+    var th = document.getElementById("theme");
+    var rl = document.createElement("button"); rl.textContent = "🔄 Tải lại"; rl.title = "Lấy bản mới nhất từ cloud (bản đồng bộ gần nhất bằng py tools/lab.py sync)";
+    rl.onclick = function(){ location.reload(); };
     var out = document.createElement("button"); out.textContent = "Đăng xuất";
     out.onclick = async function(){ await sb.auth.signOut(); location.reload(); };
-    document.getElementById("foot").after(out);
+    th.before(rl); th.after(out);
     var d = r.data.data; d.cloud = 1; __start(d);
   }
   var s = await sb.auth.getSession();
