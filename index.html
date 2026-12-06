@@ -707,10 +707,9 @@ function __start(D){
 </script>
 <div id="login" class="calc" style="max-width:420px;margin:2rem auto" hidden>
   <h2>🔐 Đăng nhập</h2>
-  <p class="ex">Chỉ tài khoản của TJ xem được dữ liệu. Nhập email, Supabase gửi mã (hoặc link) vào email.</p>
+  <p class="ex">Chỉ tài khoản của TJ xem được dữ liệu. Nhập email, Supabase gửi link đăng nhập vào email. Mở link trên chính thiết bị đang dùng (điện thoại thì mở Gmail trên điện thoại).</p>
   <input id="lEmail" type="email" placeholder="email của TJ" style="width:100%" autocomplete="email">
-  <button id="lSend">Gửi mã</button>
-  <div id="lCodeBox" hidden><input id="lCode" inputmode="numeric" placeholder="mã trong email" style="width:100%"><button id="lVerify">Đăng nhập</button></div>
+  <button id="lSend">Gửi link đăng nhập</button>
   <p id="lMsg" class="ex"></p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
@@ -738,11 +737,7 @@ function __start(D){
     var em = document.getElementById("lEmail").value.trim(); if (!em) return;
     var r = await sb.auth.signInWithOtp({email: em, options: {shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname}});
     if (r.error) say("Không gửi được: " + r.error.message);
-    else { say("Đã gửi. Nhập mã trong email, hoặc bấm link trong email trên chính thiết bị này."); document.getElementById("lCodeBox").hidden = false; }
-  };
-  document.getElementById("lVerify").onclick = async function(){
-    var r = await sb.auth.verifyOtp({email: document.getElementById("lEmail").value.trim(), token: document.getElementById("lCode").value.trim(), type: "email"});
-    if (r.error) say("Mã không đúng hoặc hết hạn: " + r.error.message); else load();
+    else { say("Đã gửi. Mở email trên thiết bị này và bấm link đăng nhập."); }
   };
 })();
 </script>
