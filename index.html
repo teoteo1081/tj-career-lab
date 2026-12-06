@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJ Career Lab</title>
+<style>
+:root{--bg:#262624;--card:#30302e;--soft:#2b2a28;--border:#3d3b37;--text:#f5f4ef;--text2:#a8a296;
+  --accent:#d97757;--accent-sub:rgba(217,119,87,.18);--green:#4fae82;--green-sub:rgba(79,174,130,.16);
+  --amber:#d9a03c;--amber-sub:rgba(217,160,60,.16);--red:#e06c5a;--red-sub:rgba(224,108,90,.16);
+  --blue:#6b9bd9;--blue-sub:rgba(107,155,217,.16);--radius:12px}
+:root[data-theme="light"]{--bg:#faf9f7;--card:#fff;--soft:#f4f1ec;--border:#e3dbd0;--text:#2b2621;--text2:#6b6157;
+  --accent:#c96442;--accent-sub:rgba(201,100,66,.12);--green:#2f8f52;--green-sub:rgba(47,143,82,.12);
+  --amber:#a8741c;--amber-sub:rgba(217,160,60,.16);--red:#b3412f;--red-sub:rgba(179,65,47,.1);
+  --blue:#2f63a8;--blue-sub:rgba(47,99,168,.1)}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);padding:.6rem 1rem}
+.top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.brand{font-weight:800}
+.brand small{font-weight:500;color:var(--text2)}
+.sp{flex:1}
+button,select,input{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.35rem .6rem}
+button{cursor:pointer}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+nav button{white-space:nowrap}
+main{padding:1rem;max-width:1200px;margin:0 auto}
+h1{font-size:1.15rem;margin:.2rem 0 .3rem}
+h2{font-size:1rem;margin:1.4rem 0 .6rem;display:flex;gap:.5rem;align-items:center}
+h2 .n{color:var(--text2);font-weight:500}
+.sub{color:var(--text2);font-size:.9rem;margin:0 0 .8rem}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem}
+.lane{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;cursor:pointer;display:flex;flex-direction:column;gap:.55rem;border-top:4px solid var(--c)}
+.lane:hover{border-color:var(--c)}
+.lane h3{margin:0;font-size:1.02rem}
+.lane .goal{color:var(--text2);font-size:.88rem}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--accent));border-radius:99px}
+.lbl{display:flex;justify-content:space-between;font-size:.82rem;color:var(--text2)}
+.lbl b{color:var(--text)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;text-align:center}
+.nums div{background:var(--soft);border-radius:8px;padding:.35rem .2rem}
+.nums b{display:block;font-size:1.15rem}
+.nums span{font-size:.7rem;color:var(--text2)}
+.funnel{display:flex;flex-wrap:wrap;gap:.25rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin-bottom:.6rem}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.7rem .8rem}
+.stat b{display:block;font-size:1.5rem}
+.stat span{color:var(--text2);font-size:.85rem}
+.chips{display:flex;gap:.35rem;flex-wrap:wrap;margin:.3rem 0 .6rem}
+.chips button{font-size:.85rem;padding:.25rem .6rem;border-radius:99px}
+.filters{display:flex;gap:.4rem;margin:.4rem 0 .6rem;flex-wrap:wrap}
+.filters input{flex:1;min-width:180px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:.75rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.85rem;display:flex;flex-direction:column;gap:.4rem;border-left:4px solid var(--c,var(--border))}
+.card:hover{border-color:var(--accent)}
+.title{font-weight:700;line-height:1.3}
+.org{color:var(--text2);font-size:.9rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem}
+.chip{font-size:.75rem;padding:.12rem .45rem;border-radius:999px;background:var(--soft);border:1px solid var(--border);color:var(--text2);max-width:100%;overflow-wrap:anywhere}
+.chip.hi{background:var(--green-sub);color:var(--green);border-color:transparent}
+.chip.md{background:var(--amber-sub);color:var(--amber);border-color:transparent}
+.chip.lo{background:var(--red-sub);color:var(--red);border-color:transparent}
+.chip.ac{background:var(--accent-sub);color:var(--accent);border-color:transparent}
+.chip.bl{background:var(--blue-sub);color:var(--blue);border-color:transparent}
+.note{font-size:.86rem;color:var(--text2);border-left:3px solid var(--border);padding-left:.5rem}
+.title,.org,.note{overflow-wrap:anywhere}
+.row{display:flex;gap:.4rem;align-items:center;margin-top:auto;flex-wrap:wrap}
+.row a{color:#fff;background:var(--accent);text-decoration:none;border-radius:8px;padding:.35rem .7rem;font-weight:600;font-size:.9rem}
+.id{font:12px ui-monospace,Consolas,monospace;color:var(--text2)}
+.due{font-size:.8rem;font-weight:600}
+.due.soon{color:var(--red)}
+.empty{color:var(--text2);padding:1rem;border:1px dashed var(--border);border-radius:var(--radius)}
+.board{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.5rem;-webkit-overflow-scrolling:touch}
+.col{flex:0 0 280px;background:var(--soft);border-radius:var(--radius);padding:.5rem}
+.col h4{margin:.1rem .2rem .5rem;font-size:.88rem;display:flex;justify-content:space-between}
+.col .cards{grid-template-columns:1fr}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
+.cal .hd{text-align:center;font-size:.75rem;color:var(--text2)}
+.day{background:var(--card);border:1px solid var(--border);border-radius:8px;min-height:62px;padding:.25rem .35rem;cursor:pointer;font-size:.78rem}
+.day.past{opacity:.55}
+.day.today{border:2px solid var(--accent)}
+.day.sel{background:var(--accent-sub)}
+.day .d{font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:.15rem;margin-top:.15rem}
+.dot{border-radius:99px;padding:0 .3rem;font-size:.68rem;font-weight:700}
+.dot.r{background:var(--red-sub);color:var(--red)}
+.dot.a{background:var(--amber-sub);color:var(--amber)}
+.dot.g{background:var(--green-sub);color:var(--green)}
+.legend{font-size:.78rem;color:var(--text2);margin:.4rem 0}
+.manual{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem 1rem;margin-top:1.5rem;font-size:.9rem}
+.manual code{background:var(--soft);padding:.05rem .3rem;border-radius:4px}
+.snapbtn{background:var(--soft)}
+.viewer{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.75);display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+.viewer .vbar{display:flex;gap:.5rem;align-items:center;padding:.5rem .8rem;background:var(--card);color:var(--text)}
+.viewer .vbar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer .vbar a{color:var(--accent)}
+.viewer .img{flex:1;overflow:auto;text-align:center;-webkit-overflow-scrolling:touch}
+.viewer img{max-width:min(900px,100%);height:auto}
+.calc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:.9rem;border-top:4px solid var(--c)}
+.calc h3{margin:0 0 .3rem}
+.prm{display:grid;grid-template-columns:minmax(150px,1.1fr) 90px minmax(160px,2fr);gap:.4rem .7rem;align-items:center;margin:.35rem 0}
+.prm input[type=number]{width:90px}
+.prm .ex{font-size:.8rem;color:var(--text2)}
+.prm .src{font-size:.7rem}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.4rem;margin:.6rem 0}
+.res div{background:var(--soft);border-radius:8px;padding:.45rem .6rem}
+.res b{display:block;font-size:1.15rem}
+.res span{font-size:.75rem;color:var(--text2)}
+.warn{background:var(--red-sub);color:var(--red);border-radius:8px;padding:.45rem .6rem;font-size:.86rem;margin:.4rem 0}
+.impact{font-size:.86rem;margin:.3rem 0 .2rem;padding-left:1.1rem}
+.impact li{margin:.15rem 0}
+.cmd{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin-top:.5rem}
+.cmd code{font:12px ui-monospace,Consolas,monospace;background:var(--soft);padding:.3rem .45rem;border-radius:6px;overflow-wrap:anywhere;flex:1;min-width:200px}
+.learn{background:var(--blue-sub);border-radius:var(--radius);padding:.8rem 1rem;font-size:.9rem;margin-bottom:1rem}
+.learn ol,.learn ul{margin:.3rem 0;padding-left:1.2rem}
+.src a.nm{font-weight:700;color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+@media (max-width:560px){.prm{grid-template-columns:1fr 90px}.prm .ex{grid-column:1/-1}}
+footer{color:var(--text2);font-size:.8rem;text-align:center;padding:1.5rem}
+@media (max-width:560px){main{padding:.6rem}.cards{grid-template-columns:1fr}.lanes{grid-template-columns:1fr}
+  .filters select{flex:1 1 45%}.filters input{min-width:0;flex:1 1 100%}.stats{grid-template-columns:1fr 1fr}
+  nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}nav button{font-size:.85rem;padding:.3rem .5rem}.day{min-height:48px;font-size:.7rem;padding:.15rem}.col{flex-basis:85vw}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">💼 TJ Career Lab <small>· 3 luồng song song</small></div>
+    <div class="sp"></div>
+    <button id="theme" title="Đổi sáng/tối">🌓</button>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<div class="viewer" id="viewer" hidden><div class="vbar"><b id="vTitle"></b><a id="vOpen" target="_blank" rel="noopener noreferrer">Mở bài gốc ↗</a><button id="vClose">✕ Đóng</button></div><div class="img"><img id="vImg" alt="Ảnh chụp tin tuyển dụng"></div></div>
+<footer id="foot"></footer>
+<script id="data" type="application/json">null</script>
+<script>
+function __start(D){
+  "use strict";
+  var today = D.today, opps = D.opportunities, tracks = D.tracks, lanes = D.lanes, ints = D.interactions;
+  var LANE = {}; lanes.forEach(function(l, i){ l.color = ["#c96442", "#2f8f52", "#2f63a8", "#a8741c"][i % 4]; LANE[l.id] = l; });
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("tjlab-theme"); if (t) root.dataset.theme = t; } catch(e) {}
+  document.getElementById("theme").onclick = function(){
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try { localStorage.setItem("tjlab-theme", root.dataset.theme); } catch(e) {}
+  };
+  var FIT = {high:["Phù hợp cao","hi"], medium:["Phù hợp trung bình","md"], low:["Phù hợp thấp","lo"], unknown:["Chưa đánh giá",""]};
+  var DEC = {undecided:"Chưa quyết", pursue:"TJ: theo đuổi", maybe:"TJ: cân nhắc", skip:"TJ: bỏ qua"};
+  var KIND = {job_fulltime:"Fulltime", job_parttime:"Part-time", freelance:"Freelance", retainer:"Retainer", signal_lead:"Lead chủ động"};
+  var STAGE = {discovered:"Mới tìm thấy", qualified:"Đã sơ loại", applied:"Đã ứng tuyển", screening:"Sàng lọc", interview:"Phỏng vấn",
+    offer:"Có offer", accepted:"Nhận việc", contact_prepared:"Đã soạn tin", contacted:"Đã liên hệ", conversation:"Đang trao đổi",
+    discovery_call:"Gọi tìm hiểu", proposal:"Đã gửi đề xuất", negotiation:"Thương lượng", won:"Chốt", signal:"Tín hiệu",
+    researched:"Đã tìm hiểu", pain_hypothesis:"Giả thuyết nhu cầu"};
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function days(a, b){ return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+  function iso(d){ return d.toISOString().slice(0, 10); }
+  function addDays(s, n){ var d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return iso(d); }
+  function monday(s){ var d = new Date(s + "T00:00:00Z"); var w = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - w); return iso(d); }
+  function expired(o){ return !!o.valid_through && o.valid_through < today; }
+  function active(o){ return o.outcome === "open" && !expired(o) && o.decision !== "skip"; }
+  function pct(a, b){ return b ? Math.round(a * 100 / b) : 0; }
+  var WEEK0 = monday(today);
+  function outThisWeek(laneId){
+    return ints.filter(function(i){
+      var o = opps.find(function(x){ return x.id === i.opp; });
+      return i.direction === "out" && i.date >= WEEK0 && i.date <= today && (!laneId || (o && o.lane === laneId));
+    }).length;
+  }
+
+  // ---------- thẻ cơ hội ----------
+  function card(o){
+    var c = el("div", "card"); var L = LANE[o.lane]; if (L) c.style.setProperty("--c", L.color);
+    c.appendChild(el("div", "title", o.title));
+    c.appendChild(el("div", "org", [o.org_name || "Công ty: chưa rõ", o.location].filter(Boolean).join(" · ")));
+    var m = el("div", "meta"), f = FIT[o.ai_fit] || FIT.unknown;
+    m.appendChild(el("span", "chip " + f[1], f[0]));
+    m.appendChild(el("span", "chip", KIND[o.kind] || o.kind));
+    m.appendChild(el("span", "chip bl", STAGE[o.stage] || o.stage));
+    if (o.ai_tag) m.appendChild(el("span", "chip ac", "🤖 Có AI (theo tiêu đề)"));
+    (o.tracks || "").split(",").map(function(s){ return s.trim(); }).filter(Boolean).forEach(function(t){
+      m.appendChild(el("span", "chip", tracks[t] || t));
+    });
+    if (o.pay) m.appendChild(el("span", "chip", "💰 " + o.pay));
+    m.appendChild(el("span", "chip", "Nguồn: " + o.source));
+    if (!o.valid_through) m.appendChild(el("span", "chip md", "Chưa xác minh hạn"));
+    var dtxt = DEC[o.decision] || o.decision;
+    if (o.decision !== "undecided" && o.decision_by === "AI") dtxt = dtxt.replace("TJ:", "AI:") + " (TJ đổi được)";
+    m.appendChild(el("span", "chip" + (o.decision === "pursue" ? " hi" : o.decision === "skip" ? " lo" : ""), dtxt));
+    c.appendChild(m);
+    if (o.ai_note) c.appendChild(el("div", "note", "AI gợi ý (giả thuyết): " + o.ai_note));
+    if (o.next_action) c.appendChild(el("div", "note", "➡ " + o.next_action + (o.next_action_date ? " · " + o.next_action_date : "")));
+    var r = el("div", "row");
+    if (o.url) { var a = el("a", "", "Mở bài gốc ↗"); a.href = o.url; a.target = "_blank"; a.rel = "noopener noreferrer"; r.appendChild(a); }
+    if (o.snap) { var sb = el("button", "snapbtn", "📷 Ảnh chụp"); sb.onclick = function(){ openViewer(o); }; r.appendChild(sb); }
+    var dl = o.valid_through ? days(today, o.valid_through) : null;
+    var dtext = o.valid_through ? (dl < 0 ? "Hết hạn " + o.valid_through : "Hạn " + o.valid_through + " (còn " + dl + " ngày)") : "Hạn: chưa rõ";
+    r.appendChild(el("span", "due" + (dl !== null && dl >= 0 && dl <= 7 ? " soon" : ""), dtext));
+    r.appendChild(el("span", "sp"));
+    r.appendChild(el("span", "id", o.id + (o.posted ? " · đăng " + o.posted : "")));
+    c.appendChild(r);
+    return c;
+  }
+  function cardGrid(list, emptyText){
+    var g = el("div", "cards");
+    if (!list.length) { var e = el("div", "empty", emptyText || "Không có mục nào."); return e; }
+    list.forEach(function(o){ g.appendChild(card(o)); });
+    return g;
+  }
+  function openViewer(o){
+    document.getElementById("vTitle").textContent = o.title + (o.org_name ? " · " + o.org_name : "");
+    document.getElementById("vImg").src = o.snap;
+    document.getElementById("vOpen").href = o.url || "#";
+    document.getElementById("viewer").hidden = false;
+  }
+  document.getElementById("vClose").onclick = function(){ document.getElementById("viewer").hidden = true; };
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") document.getElementById("viewer").hidden = true; });
+  var fitRank = {high:0, medium:1, low:2, unknown:3};
+  function byFit(a, b){ return (fitRank[a.ai_fit] - fitRank[b.ai_fit]) || String(a.valid_through || "9").localeCompare(String(b.valid_through || "9")); }
+
+  // ---------- chip phạm vi dùng chung (Tất cả / từng luồng) ----------
+  var scope = "";
+  function scopeChips(onChange){
+    var box = el("div", "chips");
+    [["", "Tất cả luồng"]].concat(lanes.map(function(l){ return [l.id, l.name.split("·")[0].trim()]; })).forEach(function(s){
+      var b = el("button", scope === s[0] ? "on" : "", s[1]);
+      b.onclick = function(){ scope = s[0]; onChange(); };
+      box.appendChild(b);
+    });
+    return box;
+  }
+  function inScope(o){ return !scope || o.lane === scope; }
+
+  // ---------- Tổng quan ----------
+  var SMART = [
+    ["todo", "➡ Việc tiếp theo", "Có next_action, sắp xếp theo ngày", function(o){ return o.outcome === "open" && o.decision !== "skip" && !!o.next_action; }],
+    ["star", "⭐ Phù hợp cao", "AI gợi ý phù hợp cao, chưa bị bỏ qua", function(o){ return active(o) && o.ai_fit === "high"; }],
+    ["soon", "⏰ Hết hạn ≤ 7 ngày", "Còn hạn nhưng sắp đóng", function(o){ return active(o) && o.valid_through && days(today, o.valid_through) <= 7; }],
+    ["pursue", "📌 TJ đang theo đuổi", "decision = pursue", function(o){ return o.outcome === "open" && o.decision === "pursue"; }],
+    ["unk", "❓ Chưa rõ hạn", "Cần mở link xác minh", function(o){ return o.outcome === "open" && !o.valid_through; }],
+    ["ai", "🤖 Có AI trong tiêu đề", "Gợi ý cho Luồng 1, đoán theo tiêu đề", function(o){ return active(o) && o.ai_tag; }]
+  ];
+  var smart = "todo";
+  function laneCard(l){
+    var mine = opps.filter(function(o){ return o.lane === l.id; });
+    var act = mine.filter(active), allOpen = mine.filter(function(o){ return o.outcome === "open" && !expired(o); });
+    var decided = allOpen.filter(function(o){ return o.decision !== "undecided"; }).length;
+    var c = el("div", "lane"); c.style.setProperty("--c", l.color);
+    c.appendChild(el("h3", "", l.name));
+    if (l.goal) c.appendChild(el("div", "goal", l.goal));
+    var m = el("div", "meta");
+    var pr = PRIO[l.priority] || PRIO.secondary; m.appendChild(el("span", "chip " + pr[1], pr[0]));
+    m.appendChild(el("span", "chip", l.income_target ? "🎯 " + l.income_target : "🎯 Mục tiêu: xem tab 🎛 Mục tiêu"));
+    if (l.status !== "active") m.appendChild(el("span", "chip md", l.status));
+    c.appendChild(m);
+    function prog(label, a, b, txt){
+      var w = el("div"); var lb = el("div", "lbl"); lb.appendChild(el("span", "", label)); lb.appendChild(el("b", "", txt || (a + "/" + b)));
+      w.appendChild(lb); var bar = el("div", "bar"), i = el("i"); i.style.width = pct(a, b) + "%"; bar.appendChild(i); w.appendChild(bar); return w;
+    }
+    c.appendChild(prog("TJ đã sơ loại (pursue/maybe/skip)", decided, allOpen.length));
+    var wk = outThisWeek(l.id), tgt = parseInt(l.weekly_target || "0", 10);
+    c.appendChild(prog("Hành động gửi đi tuần này", wk, tgt || 1, tgt ? (wk + "/" + tgt) : (wk + " · chưa đặt mục tiêu tuần")));
+    var nums = el("div", "nums");
+    [[act.length, "đang mở"], [act.filter(function(o){ return o.ai_fit === "high"; }).length, "phù hợp cao"],
+     [act.filter(function(o){ return o.valid_through && days(today, o.valid_through) <= 7; }).length, "hết hạn ≤7n"],
+     [mine.filter(function(o){ return o.outcome === "open" && !o.valid_through; }).length, "chưa rõ hạn"]].forEach(function(n){
+      var d = el("div"); d.appendChild(el("b", "", String(n[0]))); d.appendChild(el("span", "", n[1])); nums.appendChild(d);
+    });
+    c.appendChild(nums);
+    var fun = el("div", "funnel"), counts = {};
+    allOpen.forEach(function(o){ counts[o.stage] = (counts[o.stage] || 0) + 1; });
+    Object.keys(counts).forEach(function(s){ fun.appendChild(el("span", "chip bl", (STAGE[s] || s) + ": " + counts[s])); });
+    if (!allOpen.length) fun.appendChild(el("span", "chip md", "Chưa có cơ hội — cần nguồn mới"));
+    c.appendChild(fun);
+    c.onclick = function(){ location.hash = "#lane/" + l.id; };
+    return c;
+  }
+  function viewHome(main){
+    main.appendChild(el("h1", "", "Tổng quan 3 luồng"));
+    main.appendChild(el("p", "sub", "Mỗi thẻ là một luồng việc chạy song song. Bấm vào thẻ để xem chi tiết theo giai đoạn, hạn nộp, mức phù hợp."));
+    var g = el("div", "lanes"); lanes.forEach(function(l){ g.appendChild(laneCard(l)); }); main.appendChild(g);
+    var h = el("h2"); h.appendChild(el("span", "", "Danh sách thông minh")); main.appendChild(h);
+    var box = el("div"); main.appendChild(box);
+    function draw(){
+      box.textContent = "";
+      var sc = el("div", "chips");
+      SMART.forEach(function(s){
+        var n = opps.filter(function(o){ return s[3](o) && inScope(o); }).length;
+        var b = el("button", smart === s[0] ? "on" : "", s[1] + " · " + n); b.title = s[2];
+        b.onclick = function(){ smart = s[0]; draw(); }; sc.appendChild(b);
+      });
+      box.appendChild(sc); box.appendChild(scopeChips(draw));
+      var cur = SMART.find(function(s){ return s[0] === smart; });
+      box.appendChild(el("p", "sub", cur[2]));
+      var lst = opps.filter(function(o){ return cur[3](o) && inScope(o); });
+      lst.sort(smart === "todo" ? function(a, b){ return String(a.next_action_date || "9").localeCompare(String(b.next_action_date || "9")); } : byFit);
+      box.appendChild(cardGrid(lst, "Danh sách này đang trống."));
+    }
+    draw();
+    manual(main);
+  }
+
+  // ---------- Một luồng ----------
+  var group = "stage";
+  function keyOf(o){
+    if (group === "fit") return (FIT[o.ai_fit] || FIT.unknown)[0];
+    if (group === "source") return o.source;
+    if (group === "posted") return o.posted ? "Đăng ngày " + o.posted : "Chưa rõ ngày đăng";
+    if (group === "track") { var t = (o.tracks || "").split(",")[0].trim(); return tracks[t] || t || "Chưa gắn hướng"; }
+    if (!o.valid_through) return "Chưa rõ hạn — cần mở link kiểm tra";
+    var d = days(today, o.valid_through);
+    if (d < 0) return "Đã hết hạn"; if (d <= 7) return "Hết hạn trong 7 ngày"; if (d <= 14) return "Hết hạn trong 8–14 ngày";
+    return "Còn trên 14 ngày";
+  }
+  var ORDER = {fit:["Phù hợp cao","Phù hợp trung bình","Phù hợp thấp","Chưa đánh giá"],
+    deadline:["Hết hạn trong 7 ngày","Hết hạn trong 8–14 ngày","Còn trên 14 ngày","Chưa rõ hạn — cần mở link kiểm tra","Đã hết hạn"]};
+  function viewLane(main, id){
+    var l = LANE[id]; if (!l) { main.appendChild(el("div", "empty", "Không có luồng " + id)); return; }
+    main.appendChild(el("h1", "", l.name));
+    if (l.goal) main.appendChild(el("p", "sub", l.goal));
+    var tabs = el("div", "chips");
+    [["stage","Theo giai đoạn"],["deadline","Theo hạn nộp"],["fit","Theo mức phù hợp"],["posted","Theo ngày đăng"],["source","Theo nguồn"],["track","Theo kỹ năng"]].forEach(function(t){
+      var b = el("button", group === t[0] ? "on" : "", t[1]); b.onclick = function(){ group = t[0]; route(); }; tabs.appendChild(b);
+    });
+    main.appendChild(tabs);
+    var fl = el("div", "filters");
+    var q = el("input"); q.type = "search"; q.placeholder = "Tìm tiêu đề, công ty, ghi chú…"; q.id = "q";
+    var fs = el("select"); [["open","Còn hạn / chưa rõ hạn"],["","Tất cả"],["expired","Đã hết hạn"],["skip","TJ đã bỏ qua"]].forEach(function(x){ var op = el("option", "", x[1]); op.value = x[0]; fs.appendChild(op); });
+    fl.appendChild(q); fl.appendChild(fs); main.appendChild(fl);
+    var out = el("div"); main.appendChild(out);
+    function draw(){
+      out.textContent = "";
+      var qq = q.value.trim().toLowerCase(), st = fs.value;
+      var rows = opps.filter(function(o){
+        if (o.lane !== id) return false;
+        if (st === "open" && (expired(o) || o.decision === "skip" || o.outcome !== "open")) return false;
+        if (st === "expired" && !expired(o)) return false;
+        if (st === "skip" && o.decision !== "skip") return false;
+        if (qq && [o.title, o.org_name, o.ai_note, o.location].join(" ").toLowerCase().indexOf(qq) < 0) return false;
+        return true;
+      }).sort(byFit);
+      if (!rows.length) {
+        out.appendChild(el("div", "empty", "Luồng này chưa có cơ hội khớp bộ lọc. Nguồn gợi ý: tin part-time/freelance trên job board, link Facebook/LinkedIn TJ dán vào chat."));
+        return;
+      }
+      if (group === "stage") {
+        var stages = [];
+        rows.forEach(function(o){ var p = D.pipelines[D.kind_pipeline[o.kind]] || []; p.forEach(function(s){ if (stages.indexOf(s) < 0) stages.push(s); }); });
+        var used = {}; rows.forEach(function(o){ used[o.stage] = 1; });
+        var bd = el("div", "board");
+        stages.filter(function(s, i){ return used[s] || i < 3; }).forEach(function(s){
+          var list = rows.filter(function(o){ return o.stage === s; });
+          var col = el("div", "col"), h = el("h4"); h.appendChild(el("span", "", STAGE[s] || s)); h.appendChild(el("span", "", String(list.length)));
+          col.appendChild(h); col.appendChild(cardGrid(list, "—")); bd.appendChild(col);
+        });
+        out.appendChild(bd); return;
+      }
+      var groups = {}; rows.forEach(function(o){ var k = keyOf(o); (groups[k] = groups[k] || []).push(o); });
+      var keys = Object.keys(groups);
+      if (ORDER[group]) keys.sort(function(a, b){ return ORDER[group].indexOf(a) - ORDER[group].indexOf(b); });
+      else if (group === "posted") keys.sort().reverse(); else keys.sort();
+      keys.forEach(function(k){
+        var h = el("h2"); h.appendChild(el("span", "", k)); h.appendChild(el("span", "n", "· " + groups[k].length));
+        out.appendChild(h); out.appendChild(cardGrid(groups[k]));
+      });
+    }
+    q.addEventListener("input", draw); fs.addEventListener("input", draw); draw();
+  }
+
+  // ---------- Hành trình (lịch 28 ngày) ----------
+  var selDay = null;
+  function viewJourney(main){
+    main.appendChild(el("h1", "", "📅 Hành trình"));
+    main.appendChild(el("p", "sub", "Lịch 28 ngày tính từ thứ Hai tuần này: hạn nộp, việc tiếp theo, và việc TJ đã gửi đi."));
+    var box = el("div"); main.appendChild(box);
+    function itemsOn(d){
+      var dl = opps.filter(function(o){ return inScope(o) && o.outcome === "open" && o.decision !== "skip" && o.valid_through === d; });
+      var na = opps.filter(function(o){ return inScope(o) && o.outcome === "open" && o.next_action_date === d; });
+      var done = ints.filter(function(i){ var o = opps.find(function(x){ return x.id === i.opp; }); return i.date === d && i.direction === "out" && (!scope || (o && o.lane === scope)); });
+      return {dl: dl, na: na, done: done};
+    }
+    function draw(){
+      box.textContent = "";
+      box.appendChild(scopeChips(draw));
+      var urgent = opps.filter(function(o){ return inScope(o) && o.outcome === "open" && o.decision !== "skip" &&
+        ((o.next_action_date && o.next_action_date <= today) || (o.valid_through && o.valid_through >= today && days(today, o.valid_through) <= 3)); });
+      var upcoming = opps.filter(function(o){ return inScope(o) && o.outcome === "open" && o.decision !== "skip" && urgent.indexOf(o) < 0 &&
+        ((o.valid_through && o.valid_through > today && days(today, o.valid_through) <= 28) || (o.next_action_date && o.next_action_date > today && days(today, o.next_action_date) <= 28)); });
+      var st = el("div", "stats");
+      [[urgent.length, "🔴 Cần làm ngay (quá hạn hoặc hạn ≤ 3 ngày)"], [upcoming.length, "🟢 Sắp tới trong 28 ngày"],
+       [outThisWeek(scope), "✉ Hành động TJ đã gửi tuần này"]].forEach(function(s){
+        var d = el("div", "stat"); d.appendChild(el("b", "", String(s[0]))); d.appendChild(el("span", "", s[1])); st.appendChild(d);
+      });
+      box.appendChild(st);
+      var cal = el("div", "cal");
+      ["T2","T3","T4","T5","T6","T7","CN"].forEach(function(x){ cal.appendChild(el("div", "hd", x)); });
+      for (var i = 0; i < 28; i++) {
+        var d = addDays(WEEK0, i), it = itemsOn(d);
+        var c = el("div", "day" + (d < today ? " past" : "") + (d === today ? " today" : "") + (d === selDay ? " sel" : ""));
+        c.appendChild(el("div", "d", d.slice(8) + "/" + d.slice(5, 7)));
+        var dots = el("div", "dots");
+        if (it.dl.length) dots.appendChild(el("span", "dot r", "⏰" + it.dl.length));
+        if (it.na.length) dots.appendChild(el("span", "dot a", "➡" + it.na.length));
+        if (it.done.length) dots.appendChild(el("span", "dot g", "✓" + it.done.length));
+        c.appendChild(dots);
+        (function(dd){ c.onclick = function(){ selDay = selDay === dd ? null : dd; draw(); }; })(d);
+        cal.appendChild(c);
+      }
+      box.appendChild(cal);
+      box.appendChild(el("div", "legend", "⏰ hạn nộp · ➡ việc tiếp theo (next_action_date) · ✓ tin/hồ sơ TJ đã gửi (INT out). Bấm một ngày để lọc."));
+      if (selDay) {
+        var it = itemsOn(selDay), list = it.dl.concat(it.na.filter(function(o){ return it.dl.indexOf(o) < 0; }));
+        var h = el("h2"); h.appendChild(el("span", "", "Ngày " + selDay)); h.appendChild(el("span", "n", "· " + list.length)); box.appendChild(h);
+        box.appendChild(cardGrid(list, "Ngày này không có hạn nộp hay việc tiếp theo."));
+      }
+      var h1 = el("h2"); h1.appendChild(el("span", "", "🔴 Cần làm ngay")); h1.appendChild(el("span", "n", "· " + urgent.length)); box.appendChild(h1);
+      box.appendChild(cardGrid(urgent.sort(byFit), "Không có việc quá hạn."));
+      var h2 = el("h2"); h2.appendChild(el("span", "", "🟢 Sắp tới")); h2.appendChild(el("span", "n", "· " + upcoming.length)); box.appendChild(h2);
+      box.appendChild(cardGrid(upcoming.sort(function(a, b){ return String(a.valid_through || a.next_action_date).localeCompare(String(b.valid_through || b.next_action_date)); }), "Chưa có gì trong 28 ngày tới."));
+    }
+    draw();
+  }
+
+  function manual(main){
+    var m = el("div", "manual");
+    m.appendChild(el("b", "", "Facebook và LinkedIn: "));
+    m.appendChild(document.createTextNode("agent không tự vào xem (điều khoản Meta và LinkedIn cấm thu thập tự động, kể cả khi đã đăng nhập). TJ lướt như bình thường, thấy bài ưng ý thì Chia sẻ → Sao chép liên kết rồi dán vào chat; agent tạo bản ghi và chạy lại "));
+    m.appendChild(el("code", "", "py tools/lab.py site"));
+    m.appendChild(document.createTextNode(". Kết bạn và nhắn tin TJ tự làm, rồi báo agent ghi lại (D-015)."));
+    // Link tìm kiếm dựng sẵn: TJ bấm, Facebook mở trong trình duyệt của TJ; agent không mở các link này.
+    var FBQ = D.fb_search || [];
+    FBQ.forEach(function(g){
+      var r = el("div", "chips"); r.appendChild(el("b", "", g[0] + ": "));
+      g[2].forEach(function(q){
+        var a = el("a", "chip", q); a.href = "https://www.facebook.com/search/" + g[1] + "?q=" + encodeURIComponent(q);
+        a.target = "_blank"; a.rel = "noopener noreferrer"; r.appendChild(a);
+      });
+      m.appendChild(r);
+    });
+    m.appendChild(el("div", "ex", "Mẹo: trong kết quả bài đăng, bật bộ lọc \"Bài viết gần đây\" để chỉ xem tin mới. Bài nào ưng: Chia sẻ → Sao chép liên kết → dán vào chat kèm 1 dòng nhận xét."));
+    main.appendChild(m);
+  }
+
+
+  // ---------- Mục tiêu & tác động (máy tính phễu) ----------
+  var PRIO = {main:["⭐ Luồng chính","hi"], secondary:["Luồng phụ","md"], watch:["👀 Chỉ nghía, thương lượng",""]};
+  var SAMPLE = {"LN-OPS":{weekly_target:10,reply_rate_pct:15,win_rate_pct:20,avg_deal_mvnd:8,hours_per_deal:20,hours_per_week:15},
+                "LN-DM":{weekly_target:5,reply_rate_pct:10,win_rate_pct:20,avg_deal_mvnd:6,hours_per_deal:25,hours_per_week:8},
+                "LN-FT":{weekly_target:2,reply_rate_pct:20,win_rate_pct:10,avg_deal_mvnd:25,hours_per_deal:0,hours_per_week:2}};
+  var PRM = [
+    ["weekly_target","Hồ sơ/tin chào gửi mỗi tuần",0,60,1,"",
+      "Đầu phễu. Tăng số này thì thu nhập tăng gần tỉ lệ thuận, nhưng tốn thêm giờ soạn tin (tính 15 phút/lượt) và nếu gửi ồ ạt, tỉ lệ phản hồi thường giảm."],
+    ["reply_rate_pct","% được phản hồi",0,100,1,"%",
+      "Chất lượng tiếp cận: chọn đúng người, tin nhắn cá nhân hoá, CV/portfolio đúng nhu cầu. Tăng vài điểm % ở đây thường rẻ hơn gửi thêm nhiều tin."],
+    ["win_rate_pct","% phản hồi thành dự án/offer",0,100,1,"%",
+      "Khả năng chốt: gọi tìm hiểu tốt, đề xuất rõ phạm vi + giá, có case tương tự. Đây là nơi kỹ năng tư vấn tạo khác biệt lớn nhất."],
+    ["avg_deal_mvnd","Giá trị TB 1 dự án (triệu)",0,200,1,"tr",
+      "Định giá. Tăng giá không tốn thêm giờ làm nên là đòn bẩy mạnh nhất cho mục tiêu 100 tr, nhưng có thể làm % chốt giảm. Luồng fulltime: đây là lương/tháng."],
+    ["hours_per_deal","Giờ làm cho 1 dự án",0,300,1,"giờ",
+      "Năng suất. Giảm giờ/dự án (mẫu có sẵn, AI, tự động hoá) giúp nhận nhiều dự án hơn trong cùng quỹ giờ."],
+    ["hours_per_week","Giờ TJ dành cho luồng mỗi tuần",0,60,1,"giờ",
+      "Trần năng lực. Nếu giờ cần vượt giờ có, kế hoạch không khả thi: phải giảm số dự án, tăng giá hoặc tăng năng suất."]];
+  var W = 4.33, MIN_PER_OUT = 0.25;
+  function loadLocal(){ try { return JSON.parse(localStorage.getItem("tjlab-params") || "{}"); } catch(e) { return {}; } }
+  function saveLocal(v){ try { localStorage.setItem("tjlab-params", JSON.stringify(v)); } catch(e) {} }
+  function paramsOf(l, local){
+    var out = {}, src = {}, sm = SAMPLE[l.id] || SAMPLE["LN-OPS"], loc = local[l.id] || {};
+    PRM.forEach(function(p){
+      var k = p[0];
+      if (loc[k] != null && loc[k] !== "") { out[k] = +loc[k]; src[k] = "local"; }
+      else if (l[k] !== "" && l[k] != null) { out[k] = +l[k]; src[k] = "tj"; }
+      else { out[k] = sm[k]; src[k] = "sample"; }
+    });
+    return {v: out, src: src};
+  }
+  function calc(v){
+    var outs = v.weekly_target * W, reps = outs * v.reply_rate_pct / 100, wins = reps * v.win_rate_pct / 100;
+    return {outs: outs, reps: reps, wins: wins, income: wins * v.avg_deal_mvnd,
+            need: wins * v.hours_per_deal + outs * MIN_PER_OUT, have: v.hours_per_week * W};
+  }
+  function fmt(n, d){ return (Math.round(n * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toLocaleString("vi-VN"); }
+  function actual(laneId){
+    var mine = ints.filter(function(i){ var o = opps.find(function(x){ return x.id === i.opp; }); return o && o.lane === laneId; });
+    var outs = mine.filter(function(i){ return i.direction === "out"; }).length, ins = mine.filter(function(i){ return i.direction === "in"; }).length;
+    return {outs: outs, ins: ins};
+  }
+  function viewTargets(main){
+    main.appendChild(el("h1", "", "🎛 Mục tiêu & tác động"));
+    var lr = el("div", "learn");
+    lr.appendChild(el("b", "", "Cách đọc (để học): "));
+    lr.appendChild(document.createTextNode("Thu nhập mỗi tháng của một luồng = số lượt gửi × % phản hồi × % chốt × giá trị TB 1 dự án. " +
+      "Kéo từng tham số để thấy nó tác động thế nào. Số ghi 'giả định mẫu' KHÔNG phải số thật của TJ hay chuẩn thị trường, chỉ để có chỗ bắt đầu. " +
+      "Sau khoảng 2 tuần có số liệu thật (mỗi lần TJ gửi/nhận tin được ghi lại), trang sẽ hiện tỉ lệ thực tế để so và chỉnh."));
+    var ul = el("ol");
+    ["Đổi số ở đây chỉ lưu trên máy này (thử nghiệm).", "Muốn lưu chính thức: bấm 'Sao chép lệnh' rồi dán vào chat, agent chạy lệnh và cập nhật dữ liệu.",
+     "Luồng 'chỉ nghía' (fulltime) không cộng vào tổng thu nhập, vì TJ chỉ xem và thương lượng."].forEach(function(t){ ul.appendChild(el("li", "", t)); });
+    lr.appendChild(ul); main.appendChild(lr);
+    var local = loadLocal(), totalBox = el("div", "stats"); main.appendChild(totalBox);
+    var cards = el("div"); main.appendChild(cards);
+    function draw(){
+      cards.textContent = ""; totalBox.textContent = "";
+      var total = 0, needAll = 0, haveAll = 0;
+      lanes.forEach(function(l){
+        var P = paramsOf(l, local), v = P.v, r = calc(v), counts = l.priority !== "watch";
+        if (counts) { total += r.income; needAll += r.need; haveAll += r.have; }
+        var c = el("div", "calc"); c.style.setProperty("--c", l.color);
+        var h = el("h3", "", l.name); c.appendChild(h);
+        var m = el("div", "meta"); var pr = PRIO[l.priority] || PRIO.secondary; m.appendChild(el("span", "chip " + pr[1], pr[0]));
+        if (l.review_date) m.appendChild(el("span", "chip bl", "Xem lại tham số: " + l.review_date));
+        var act = actual(l.id);
+        m.appendChild(el("span", "chip", act.outs >= 10 ? ("Thực tế: " + act.outs + " lượt gửi, " + Math.round(act.ins * 100 / act.outs) + "% phản hồi")
+                                                        : ("Thực tế: mới " + act.outs + " lượt gửi — cần ≥10 để tính tỉ lệ")));
+        c.appendChild(m);
+        PRM.forEach(function(p){
+          var row = el("div", "prm"), lab = el("label", "", p[1]);
+          var inp = el("input"); inp.type = "number"; inp.min = p[2]; inp.max = p[3]; inp.step = p[4]; inp.value = v[p[0]];
+          inp.addEventListener("change", function(){ local[l.id] = local[l.id] || {}; local[l.id][p[0]] = inp.value; saveLocal(local); draw(); });
+          var ex = el("div", "ex", p[6] + " ");
+          var sc = {sample:["giả định mẫu","md"], tj:["TJ đã lưu","hi"], local:["đang thử trên máy này","bl"]}[P.src[p[0]]];
+          ex.appendChild(el("span", "chip src " + sc[1], sc[0]));
+          row.appendChild(lab); row.appendChild(inp); row.appendChild(ex); c.appendChild(row);
+        });
+        var res = el("div", "res");
+        [[fmt(r.outs), "lượt gửi/tháng"], [fmt(r.reps, 1), "phản hồi/tháng"], [fmt(r.wins, 1), l.priority === "watch" ? "offer/tháng" : "dự án/tháng"],
+         [fmt(r.income, 1) + " tr", l.priority === "watch" ? "lương nếu nhận (không cộng tổng)" : "thu nhập/tháng"],
+         [fmt(r.need) + " / " + fmt(r.have) + " giờ", "giờ cần / giờ có mỗi tháng"]].forEach(function(x){
+          var d = el("div"); d.appendChild(el("b", "", x[0])); d.appendChild(el("span", "", x[1])); res.appendChild(d);
+        });
+        c.appendChild(res);
+        if (r.need > r.have && l.priority !== "watch") c.appendChild(el("div", "warn", "⚠ Cần " + fmt(r.need) + " giờ/tháng nhưng chỉ có " + fmt(r.have) + " giờ: kế hoạch quá sức. Giảm số dự án, tăng giá, hoặc giảm giờ/dự án."));
+        if (l.priority !== "watch") {
+          var imp = el("ul", "impact");
+          function delta(k, d){ var v2 = {}; Object.keys(v).forEach(function(x){ v2[x] = v[x]; }); v2[k] = Math.max(0, v2[k] + d); var r2 = calc(v2); return [r2.income - r.income, r2.need - r.need]; }
+          [["weekly_target", 5, "+5 lượt gửi/tuần"], ["reply_rate_pct", 5, "+5 điểm % phản hồi"], ["win_rate_pct", 5, "+5 điểm % chốt"],
+           ["avg_deal_mvnd", 2, "+2 tr giá mỗi dự án"], ["hours_per_deal", -5, "−5 giờ mỗi dự án"]].forEach(function(t){
+            var d = delta(t[0], t[1]);
+            imp.appendChild(el("li", "", t[2] + " → " + (d[0] >= 0 ? "+" : "") + fmt(d[0], 1) + " tr/tháng, " + (d[1] >= 0 ? "+" : "") + fmt(d[1]) + " giờ/tháng"));
+          });
+          c.appendChild(el("div", "ex", "Tác động nếu đổi một tham số (giữ nguyên các số khác):"));
+          c.appendChild(imp);
+        }
+        var cmd = "py tools/lab.py set " + l.id + " " + PRM.map(function(p){ return p[0] + "=" + v[p[0]]; }).join(" ");
+        var cm = el("div", "cmd"); cm.appendChild(el("code", "", cmd));
+        var cp = el("button", "", "Sao chép lệnh"); cp.onclick = function(){ try { navigator.clipboard.writeText(cmd); cp.textContent = "Đã chép ✓"; } catch(e) {} };
+        var rs = el("button", "", "Bỏ số thử"); rs.onclick = function(){ delete local[l.id]; saveLocal(local); draw(); };
+        cm.appendChild(cp); cm.appendChild(rs); c.appendChild(cm);
+        cards.appendChild(c);
+      });
+      [[fmt(total, 1) + " / 100 tr", "Tổng thu nhập/tháng luồng chính + phụ (theo tham số hiện tại)"],
+       [fmt(needAll) + " / " + fmt(haveAll), "Giờ cần / giờ có mỗi tháng (chính + phụ)"],
+       [total >= 100 ? "Đạt" : "Thiếu " + fmt(100 - total, 1) + " tr", "So với mục tiêu 100 tr/tháng"]].forEach(function(x){
+        var d = el("div", "stat"); d.appendChild(el("b", "", x[0])); d.appendChild(el("span", "", x[1])); totalBox.appendChild(d);
+      });
+    }
+    draw();
+  }
+
+  // ---------- Nguồn ----------
+  var ACCESS = {auto_ok:["🤖 Tool đọc tự động","hi"], browser_ok:["🧭 Agent lướt Chrome của TJ","bl"], manual_only:["✋ Chỉ TJ thủ công","md"]};
+  var SSTAT = {proposed:"Đề xuất — TJ chưa kiểm", tj_ok:"TJ thấy ổn", active:"Đang dùng", rejected:"TJ bỏ"};
+  var SKIND = {job_board:"Trang việc làm", freelance_market:"Sàn freelance", community:"Cộng đồng", social_group:"Nhóm mạng xã hội", directory:"Danh bạ doanh nghiệp", other:"Khác"};
+  function viewSources(main){
+    main.appendChild(el("h1", "", "🔗 Nguồn tìm việc & khách"));
+    var lr = el("div", "learn");
+    lr.appendChild(document.createTextNode("Lần này TJ bấm từng link để kiểm, rồi báo agent: nguồn nào ổn, nguồn nào bỏ. Cột 'mức tự động' là móc cho nút Thủ công / Tự động sau này: " +
+      "🤖 tool tự đọc định kỳ; 🧭 agent lướt bằng Chrome của TJ, dừng khi gặp CAPTCHA; ✋ chỉ TJ làm (Facebook, LinkedIn, trang có kiểm tra chống bot). Đổi mức là đổi dữ liệu, không phải viết lại code."));
+    main.appendChild(lr);
+    var box = el("div"); main.appendChild(box);
+    function draw(){
+      box.textContent = ""; box.appendChild(scopeChips(draw));
+      var g = el("div", "cards");
+      (D.sources || []).filter(function(s){ return !scope || (s.lanes || "").indexOf(scope) >= 0; }).forEach(function(s){
+        var c = el("div", "card src");
+        if (s.url) { var a = el("a", "nm", s.name + " ↗"); a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer"; c.appendChild(a); }
+        else c.appendChild(el("div", "title", s.name));
+        var m = el("div", "meta"), ac = ACCESS[s.access] || ACCESS.manual_only;
+        m.appendChild(el("span", "chip " + ac[1], ac[0]));
+        m.appendChild(el("span", "chip", SKIND[s.kind] || s.kind));
+        m.appendChild(el("span", "chip" + (s.status === "proposed" ? " md" : s.status === "rejected" ? " lo" : " hi"), SSTAT[s.status] || s.status));
+        (s.lanes || "").split(",").map(function(x){ return x.trim(); }).filter(Boolean).forEach(function(x){
+          m.appendChild(el("span", "chip ac", LANE[x] ? LANE[x].name.split("·")[0].trim() : x));
+        });
+        c.appendChild(m);
+        if (s.note) c.appendChild(el("div", "note", s.note));
+        var r = el("div", "row"); r.appendChild(el("span", "sp")); r.appendChild(el("span", "id", s.id + (s.checked ? " · kiểm " + s.checked : ""))); c.appendChild(r);
+        g.appendChild(c);
+      });
+      box.appendChild(g);
+    }
+    draw();
+  }
+
+
+  // ---------- Hội thoại (gom tương tác theo người / công ty / cơ hội) ----------
+  var CH = {fb:"Facebook", zalo:"Zalo", email:"Email", linkedin:"LinkedIn", phone:"Điện thoại", meeting:"Gặp", jobboard:"Job board", other:"Khác"};
+  var people = D.people || [], PER = {}; people.forEach(function(p){ PER[p.id] = p; });
+  var OPPI = {}; opps.forEach(function(o){ OPPI[o.id] = o; });
+  function followDays(){ try { return +(localStorage.getItem("tjlab-follow") || 3); } catch(e) { return 3; } }
+  function threads(){
+    var T = {};
+    ints.forEach(function(i){
+      var key = i.person || i.org || i.opp; if (!key) return;
+      var t = T[key] = T[key] || {key: key, items: [], opps: {}};
+      t.items.push(i); if (i.opp) t.opps[i.opp] = 1;
+    });
+    people.forEach(function(p){ if (!T[p.id]) T[p.id] = {key: p.id, items: [], opps: {}}; });
+    return Object.keys(T).map(function(k){
+      var t = T[k]; t.items.sort(function(a, b){ return (a.date + a.id).localeCompare(b.date + b.id); });
+      t.last = t.items[t.items.length - 1];
+      var p = PER[k]; t.name = p ? p.name + (p.org_name ? " · " + p.org_name : "") : (OPPI[k] ? OPPI[k].title : k);
+      var o = Object.keys(t.opps).map(function(x){ return OPPI[x]; }).filter(Boolean)[0];
+      t.lane = (o && o.lane) || (p && (p.lanes || "").split(",")[0].trim()) || "";
+      if (!t.last) t.state = ["new", "Chưa có tương tác", ""];
+      else if (t.last.direction === "in") t.state = ["tj", "⏳ Chờ TJ trả lời · " + days(t.last.date, today) + " ngày", "lo"];
+      else { var d = days(t.last.date, today); t.state = d >= followDays() ? ["fu", "🔔 Nên follow-up · họ chưa trả lời " + d + " ngày", "md"] : ["them", "Chờ họ · " + d + " ngày", ""]; }
+      return t;
+    });
+  }
+  function viewInbox(main){
+    main.appendChild(el("h1", "", "💬 Hội thoại"));
+    var lr = el("div", "learn");
+    lr.appendChild(document.createTextNode("Mọi lần TJ nhắn/được nhắn (Facebook, Zalo, email…) được ghi thành một dòng tương tác, gom theo người. " +
+      "Trang chỉ gợi ý ai đang chờ ai và khi nào nên follow-up; KHÔNG tự gửi gì. Facebook/Zalo cá nhân không có API nên TJ ghi lại (form dưới, hoặc kể trong chat); " +
+      "kênh doanh nghiệp (Page, OA, email) mới tự đồng bộ được sau này (D-025)."));
+    main.appendChild(lr);
+    var top = el("div", "chips"); var fl = el("label", "", "Nhắc follow-up sau ");
+    var fi = el("input"); fi.type = "number"; fi.min = 1; fi.max = 30; fi.value = followDays(); fi.style.width = "70px";
+    fi.addEventListener("change", function(){ try { localStorage.setItem("tjlab-follow", fi.value); } catch(e) {} draw(); });
+    fl.appendChild(fi); fl.appendChild(document.createTextNode(" ngày không phản hồi (giả định, TJ chỉnh)"));
+    top.appendChild(fl); main.appendChild(top);
+    var box = el("div"); main.appendChild(box);
+    function draw(){
+      box.textContent = ""; box.appendChild(scopeChips(draw));
+      var ts = threads().filter(function(t){ return !scope || t.lane === scope; });
+      var rank = {tj:0, fu:1, them:2, "new":3};
+      ts.sort(function(a, b){ return (rank[a.state[0]] - rank[b.state[0]]) || String(b.last ? b.last.date : "").localeCompare(String(a.last ? a.last.date : "")); });
+      var st = el("div", "stats");
+      [["tj","⏳ Chờ TJ trả lời"],["fu","🔔 Nên follow-up"],["them","Chờ họ"]].forEach(function(x){
+        var d = el("div", "stat"); d.appendChild(el("b", "", String(ts.filter(function(t){ return t.state[0] === x[0]; }).length))); d.appendChild(el("span", "", x[1])); st.appendChild(d);
+      });
+      box.appendChild(st);
+      if (!ts.length) box.appendChild(el("div", "empty", "Chưa có hội thoại nào. Bắt đầu: dán vào chat link bài đăng + 1–2 dòng TJ đã nhắn gì, họ trả lời gì; agent tạo người liên hệ và ghi lại."));
+      var g = el("div", "cards");
+      ts.forEach(function(t){
+        var c = el("div", "card"); if (LANE[t.lane]) c.style.setProperty("--c", LANE[t.lane].color);
+        c.appendChild(el("div", "title", t.name));
+        var m = el("div", "meta"); m.appendChild(el("span", "chip " + t.state[2], t.state[1]));
+        var p = PER[t.key]; if (p && p.role) m.appendChild(el("span", "chip", p.role));
+        if (LANE[t.lane]) m.appendChild(el("span", "chip ac", LANE[t.lane].name.split("·")[0].trim()));
+        Object.keys(t.opps).forEach(function(x){ m.appendChild(el("span", "chip bl", x)); });
+        c.appendChild(m);
+        t.items.slice(-4).forEach(function(i){
+          c.appendChild(el("div", "note", i.date + " " + (i.direction === "in" ? "⬅ họ" : "➡ TJ") + " · " + (CH[i.channel] || i.channel) + ": " + i.summary));
+        });
+        if (p && p.profile_url) { var r = el("div", "row"); var a = el("a", "", "Mở hồ sơ/bài ↗"); a.href = p.profile_url; a.target = "_blank"; a.rel = "noopener noreferrer"; r.appendChild(a); c.appendChild(r); }
+        var rid = el("div", "row"); rid.appendChild(el("span", "sp")); rid.appendChild(el("span", "id", t.key)); c.appendChild(rid);
+        g.appendChild(c);
+      });
+      box.appendChild(g);
+      // form ghi nhanh → sinh lệnh
+      var h = el("h2"); h.appendChild(el("span", "", "✍ Ghi nhanh một tương tác")); box.appendChild(h);
+      var f = el("div", "calc"); f.style.setProperty("--c", "var(--accent)");
+      var sel = el("select"); [["", "— chọn người/cơ hội —"]].concat(people.map(function(p){ return [p.id, p.id + " · " + p.name]; }))
+        .concat(opps.filter(function(o){ return o.outcome === "open" && o.decision !== "skip"; }).map(function(o){ return [o.id, o.id + " · " + o.title]; }))
+        .forEach(function(x){ var op = el("option", "", x[1]); op.value = x[0]; sel.appendChild(op); });
+      var ch = el("select"); Object.keys(CH).forEach(function(k){ var op = el("option", "", CH[k]); op.value = k; ch.appendChild(op); });
+      var dir = el("select"); [["out","➡ TJ gửi"],["in","⬅ Họ gửi"]].forEach(function(x){ var op = el("option", "", x[1]); op.value = x[0]; dir.appendChild(op); });
+      var sm = el("input"); sm.placeholder = "Tóm tắt 1 dòng (không dán nguyên văn tin của người khác)"; sm.style.width = "100%";
+      var out = el("code"); var cp = el("button", "", "Sao chép lệnh");
+      function gen(){ var s2 = (sm.value || "").replace(/"/g, "'"); out.textContent = sel.value ? ('py tools/lab.py log ' + sel.value + ' --ch ' + ch.value + ' --' + dir.value + ' "' + s2 + '"') : "Chọn người hoặc cơ hội trước"; }
+      [sel, ch, dir, sm].forEach(function(x){ x.addEventListener("input", gen); });
+      cp.onclick = function(){ try { navigator.clipboard.writeText(out.textContent); cp.textContent = "Đã chép ✓"; } catch(e) {} };
+      var row1 = el("div", "filters"); row1.appendChild(sel); row1.appendChild(ch); row1.appendChild(dir); f.appendChild(row1);
+      f.appendChild(sm); var cm = el("div", "cmd"); cm.appendChild(out); cm.appendChild(cp); f.appendChild(cm);
+      f.appendChild(el("div", "ex", "Dán lệnh vào chat (hoặc chỉ cần kể bằng lời), agent ghi lại. Người mới: kể tên + công ty, agent tạo PER-. Không ghi số điện thoại, email, số Zalo."));
+      gen(); box.appendChild(f);
+    }
+    draw();
+  }
+
+  // ---------- điều hướng ----------
+  function navBar(cur){
+    var nav = document.getElementById("nav"); nav.textContent = "";
+    [["#home", "🏠 Tổng quan"]].concat(lanes.map(function(l){ return ["#lane/" + l.id, l.name.split("·")[0].trim() + " · " + (l.name.split("·")[1] || "").trim().split(":")[0]]; }))
+      .concat([["#inbox", "💬 Hội thoại"], ["#journey", "📅 Hành trình"], ["#targets", "🎛 Mục tiêu"], ["#sources", "🔗 Nguồn"]]).forEach(function(n){
+        var b = el("button", cur === n[0] ? "on" : "", n[1]); b.onclick = function(){ location.hash = n[0]; }; nav.appendChild(b);
+      });
+  }
+  function route(){
+    var h = location.hash || "#home", main = document.getElementById("main"); main.textContent = "";
+    navBar(h);
+    if (h.indexOf("#lane/") === 0) viewLane(main, h.slice(6));
+    else if (h === "#journey") viewJourney(main);
+    else if (h === "#targets") viewTargets(main);
+    else if (h === "#inbox") viewInbox(main);
+    else if (h === "#sources") viewSources(main);
+    else viewHome(main);
+  }
+  window.addEventListener("hashchange", function(){ route(); window.scrollTo(0, 0); });
+  document.getElementById("foot").textContent = "Dữ liệu lúc " + D.generated + (D.cloud ? " (đồng bộ bằng py tools/lab.py sync)" : " từ data/ bằng py tools/lab.py site") + " · 'AI gợi ý' và '🤖 Có AI' là giả thuyết, chưa phải đánh giá của TJ.";
+  route();
+}
+</script>
+<div id="login" class="calc" style="max-width:420px;margin:2rem auto" hidden>
+  <h2>🔐 Đăng nhập</h2>
+  <p class="ex">Chỉ tài khoản của TJ xem được dữ liệu. Nhập email, Supabase gửi mã (hoặc link) vào email.</p>
+  <input id="lEmail" type="email" placeholder="email của TJ" style="width:100%" autocomplete="email">
+  <button id="lSend">Gửi mã</button>
+  <div id="lCodeBox" hidden><input id="lCode" inputmode="numeric" placeholder="mã trong email" style="width:100%"><button id="lVerify">Đăng nhập</button></div>
+  <p id="lMsg" class="ex"></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+(async function(){
+  var CFG = {"url": "https://ffhxyrpuajusrpizvixt.supabase.co", "key": "sb_publishable_djIAurX07XUlApAXXu7NrQ_bobbw5xg"};
+  var sb = supabase.createClient(CFG.url, CFG.key, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}});
+  var box = document.getElementById("login"), msg = document.getElementById("lMsg");
+  function say(t){ msg.textContent = t; }
+  async function load(){
+    var r = await sb.from("lab_payload").select("data").eq("id", "main").maybeSingle();
+    if (r.error) { box.hidden = false; say("Lỗi đọc dữ liệu: " + r.error.message); return; }
+    if (!r.data) { box.hidden = false; say("Tài khoản này không có quyền xem dữ liệu, hoặc chưa đồng bộ lần nào."); return; }
+    if (/access_token|error_description/.test(location.hash)) history.replaceState(null, "", location.pathname + "#home");
+    box.hidden = true;
+    var out = document.createElement("button"); out.textContent = "Đăng xuất";
+    out.onclick = async function(){ await sb.auth.signOut(); location.reload(); };
+    document.getElementById("foot").after(out);
+    var d = r.data.data; d.cloud = 1; __start(d);
+  }
+  var s = await sb.auth.getSession();
+  if (s.data && s.data.session) { load(); return; }
+  box.hidden = false;
+  document.getElementById("lSend").onclick = async function(){
+    var em = document.getElementById("lEmail").value.trim(); if (!em) return;
+    var r = await sb.auth.signInWithOtp({email: em, options: {shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname}});
+    if (r.error) say("Không gửi được: " + r.error.message);
+    else { say("Đã gửi. Nhập mã trong email, hoặc bấm link trong email trên chính thiết bị này."); document.getElementById("lCodeBox").hidden = false; }
+  };
+  document.getElementById("lVerify").onclick = async function(){
+    var r = await sb.auth.verifyOtp({email: document.getElementById("lEmail").value.trim(), token: document.getElementById("lCode").value.trim(), type: "email"});
+    if (r.error) say("Mã không đúng hoặc hết hạn: " + r.error.message); else load();
+  };
+})();
+</script>
+</body>
+</html>
