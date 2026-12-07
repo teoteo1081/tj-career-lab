@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Việc thật 3 luồng – TJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bảng việc của một văn phòng tuyển dụng, rõ ràng, nhắm vào hành động trong tuần.
+   IDEA: bảng điều độ (dispatch board): mỗi cơ hội là một phiếu, hạn gần nổi lên trên.
+   PICTURE: dải số liệu lớn trên nền xanh đậm + danh sách phiếu có thanh độ hợp.
+   COLOUR and TYPE: xanh #00463c, trắng, vôi #e6f5c8, san hô #ff6f59 cho hạn gấp; Inter Tight + Inter.
+   LAYOUT: dải đầu toàn chiều ngang, bộ lọc, lưới phiếu, rồi cộng đồng và nguồn cần TJ tự xem. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#10201b,#e8efe9);--mut:light-dark(#4d5f58,#a3b5ad);
+--line:light-dark(#d8e2dd,#25352f);--card:light-dark(#ffffff,#13201c);--g:#00463c;--lime:#e6f5c8;--co:#ff6f59;--coInk:light-dark(#b4321f,#ff8c7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--g);color:#fff}
+.hero h1{font-size:clamp(30px,4.4vw,48px);max-width:24ch}
+.hero p{color:var(--lime);max-width:70ch;margin:14px 0 0}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid #ffffff40}
+.kpi div{padding:16px 16px 4px 0;border-right:1px solid #ffffff25}.kpi div:last-child{border:0}
+.kpi b{display:block;font:700 clamp(30px,4vw,44px)/1 "Inter Tight",sans-serif;color:#fff}
+.kpi b.hot{color:var(--co)}
+.kpi span{font-size:14px;color:var(--lime)}
+.bar-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.bar-f button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.bar-f button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.bar-f button:focus-visible,.cp:focus-visible,summary:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.c.hot{border-color:var(--co)}
+.top{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mut);align-items:center}
+.id{font-weight:600}.ln{background:light-dark(#eef4f0,#1c2b26);padding:2px 8px;border-radius:10px}
+.due{margin-left:auto;white-space:nowrap}.due.hot{color:var(--coInk);font-weight:600}
+.c h3{font-size:19px}.c h3 a{text-decoration-thickness:1px;text-underline-offset:3px}
+.org{margin:0;color:var(--mut);font-size:15px}
+dl{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 10px;margin:4px 0;font-size:14.5px}
+dt{color:var(--mut)}dd{margin:0}
+.bar{display:inline-block;width:80px;height:8px;border-radius:4px;background:var(--line);vertical-align:middle;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g)}
+:root[data-theme=dark] .bar i{background:#4fc1a6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:#4fc1a6}}
+.r-low{color:light-dark(#1d6b43,#7fd6a4)}.r-medium{color:light-dark(#8a5a00,#f0c35a)}.r-high{color:var(--coInk)}
+details{border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+pre{white-space:pre-wrap;font:14.5px/1.5 Inter,sans-serif;background:light-dark(#f3f7f4,#0f1a17);padding:12px;border-radius:8px;margin:8px 0}
+.note{font-size:13.5px;color:var(--mut);margin:6px 0}
+.cp{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--g);color:#fff;cursor:pointer}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.cols h2{font-size:24px;margin-bottom:6px}
+.cols ul{list-style:none;padding:0;margin:12px 0 0}
+.cols li{padding:10px 0;border-bottom:1px solid var(--line)}
+.cols li a{font-weight:600}.cols li span{display:block;font-size:14px;color:var(--mut)}
+.sec{background:light-dark(#f4f8f5,#101b17)}
+.empty{display:none;color:var(--mut)}
+.foot{font-size:13.5px;color:var(--mut)}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div:nth-child(2){border:0}.cols{grid-template-columns:minmax(0,1fr)}.due{margin-left:0}}
+
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.nav a{color:#fff;text-decoration:none;border:1px solid #ffffff50;border-radius:22px;padding:10px 16px;font-weight:600;font-size:15px}
+.nav .sl{font:600 15px Inter,sans-serif;min-height:44px;color:#fff;background:transparent;border:1px solid #ffffff50;border-radius:22px;padding:0 16px;cursor:pointer}
+.nav .sl[aria-pressed=true]{background:var(--lime);color:var(--g);border-color:var(--lime)}
+.nav .sl[aria-pressed=true] b{color:var(--g)}
+.nav .sl:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.nav .sl b{color:var(--lime);margin-left:4px}
+body[data-f] section.lane[id]:not(.on){display:none}
+.nav a b{color:var(--lime);margin-left:4px}
+.nav a:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.steps{margin:20px 0 0;padding-left:20px;color:#fff;max-width:75ch}.steps li{margin:4px 0}
+.cat{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+.cat>h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}.cat>h2 span{font:500 15px Inter,sans-serif;color:var(--mut);margin-left:8px}
+.catgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+aside{background:var(--sec,light-dark(#f4f8f5,#101b17));border-radius:10px;padding:16px;position:sticky;top:76px}
+aside h3{font-size:16px;margin:4px 0 8px}aside ul{list-style:none;padding:0;margin:0 0 14px}
+aside li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}aside a{font-weight:500}
+.pick{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14.5px;min-height:44px;cursor:pointer}
+.pick input{width:20px;height:20px;accent-color:var(--g)}
+.c:has(.pick input:checked){border-color:var(--g);box-shadow:0 0 0 2px var(--g)}
+.tray{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:10px max(5vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tray .cp{background:var(--co);color:#10201b}
+@media(max-width:900px){.catgrid{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+
+.lane{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.lane>h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}.lane>h2 span{font:500 15px Inter,sans-serif;color:var(--mut);margin-left:8px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.acts button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.acts button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.acts button[data-s=wrong][aria-pressed=true],.acts button[data-s=skip][aria-pressed=true]{background:#6b6b6b;border-color:#6b6b6b}
+.acts button:focus-visible,.nt:focus-visible,.tg:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.nt{font:14.5px Inter,sans-serif;width:100%;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.saved{margin:0;font-size:13px;color:var(--mut);min-height:1em}
+.c.gone{opacity:.45}.hide-gone .c.gone{display:none}
+.c[data-state=contacted]{border-color:#1d6b43;box-shadow:0 0 0 2px #1d6b43}
+.st-ok{color:light-dark(#1d6b43,#7fd6a4)}.st-mid{color:light-dark(#8a5a00,#f0c35a)}.st-warn{color:var(--coInk)}
+.tg{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #ffffff70;background:transparent;color:#fff;cursor:pointer}
+.fbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}.fbgrid div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.fbgrid h3{font-size:17px;margin-bottom:6px}.fbgrid ul,.qlist{list-style:none;padding:0;margin:0}.fbgrid li,.qlist li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.qlist{columns:2 280px}
+.drop{font-size:14px;color:var(--mut)}
+.tw{overflow-x:auto}.trk{width:100%;border-collapse:collapse;font-size:14px}.trk th,.trk td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}.trk small{color:#666}
+.acts,.nt,.saved{display:none!important}
+</style>
+</head>
+<body>
+<div class="tray" role="status"><span id="tn">Bản web chỉ để xem. Muốn đánh dấu (Muốn liên hệ / Bỏ qua…) thì dùng trang Claude.</span></div>
+<header class="band hero"><div class="wrap">
+<h1><span id="vn">…</span> việc thật, chia 3 luồng: data và automation lên trước</h1>
+<p>Cập nhật <span id="vgen">…</span>. TJ ở TP.HCM. Đã bỏ: việc tại Hà Nội và tỉnh khác (trừ remote), việc chứng khoán, bảo hiểm làm sale, tin hết hạn, tin không có link. Dòng “Kiểm hạn” ghi rõ tin nào máy đã kiểm lại hôm nay.</p>
+<ol class="steps">
+<li>Bấm tiêu đề để mở tin gốc.</li>
+<li>Bản web chỉ để xem. Đánh dấu ở trang Claude để agent ghi nhớ.</li>
+<li>Với tin “Muốn liên hệ”: agent soạn tin riêng, TJ tự gửi. Tin “Đã liên hệ”: agent theo dõi, nhắc hạn trả lời.</li>
+</ol>
+<nav class="nav" aria-label="Lọc theo luồng"><span id="vnav" style="display:contents"></span><button type="button" class="sl" data-f="fb" aria-pressed="false">Nhóm Facebook để join</button></nav>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+<div id="vsecs"><p class="foot">Đang tải dữ liệu…</p></div>
+<section class="lane" id="fb"><h2>Nhóm và fanpage Facebook để join <span>agent tìm qua công cụ tìm kiếm, chưa vào đọc</span></h2>
+<p class="foot">Facebook cấm công cụ tự động đọc bài, nên agent không vào được nhóm. Cách dùng: join nhóm, bấm “Thông báo → Tất cả bài viết” để Facebook gửi bài mới. Thấy bài hợp thì dán link + nội dung vào chat; agent kiểm độ tin và soạn tin trả lời. Cẩn thận nhóm đăng việc “làm tại nhà” kiểu nạp tiền, cho vay: không nộp phí, không gửi giấy tờ.</p>
+<div class="fbgrid" id="vgroups"></div>
+<h3 style="margin-top:20px">Tìm bài mới nhất trên toàn Facebook (bấm là ra, đã bật lọc “bài gần đây”)</h3>
+<ul class="qlist" id="vq"></ul></section>
+<section class="lane"><h2>Đã lọc ra (không hiện)</h2><ul class="drop" id="vdrop"></ul>
+<p class="foot">Thu nhập là số công bố trong tin, chưa phải giá trị hợp đồng. Agent không gửi tin, không ứng tuyển, không chi tiền.</p></section>
+</div></main>
+<script>
+(async()=>{const BASE="https://ffhxyrpuajusrpizvixt.supabase.co";const q=new URLSearchParams(location.search);let K=q.get('k')||localStorage.getItem('w27v');
+ const S=document.getElementById('vsecs');
+ if(!K||!/^[A-Za-z0-9_-]{20,64}$/.test(K)){S.innerHTML='<p class="foot">Cần link riêng có mã (?k=…) để xem.</p>';return}
+ try{const r=await fetch(BASE+'/storage/v1/object/public/lab/'+K+'.json',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
+  localStorage.setItem('w27v',K);if(q.get('k'))history.replaceState(null,'',location.pathname);
+  document.getElementById('vn').textContent=d.n;document.getElementById('vgen').textContent=d.gen;
+  // các mảnh HTML đã được escape phía Python trước khi đẩy lên
+  document.getElementById('vnav').innerHTML=d.nav;S.innerHTML=d.secs;
+  document.getElementById('vdrop').innerHTML=d.drop;document.getElementById('vgroups').innerHTML=d.groups;document.getElementById('vq').innerHTML=d.queries;
+  document.querySelectorAll('.nav .sl').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;
+   document.querySelectorAll('.nav .sl').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   if(f){document.body.dataset.f=f;document.querySelectorAll('section.lane[id]').forEach(s=>s.classList.toggle('on',s.id===f))}else{delete document.body.dataset.f}}));
+ }catch(e){localStorage.removeItem('w27v');S.innerHTML='<p class="foot">Mã không đúng hoặc dữ liệu chưa được đẩy lên.</p>'}})();
+</script>
+</body>
+</html>
